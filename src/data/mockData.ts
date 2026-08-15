@@ -1,23 +1,54 @@
 import { Product, Testimonial, CollectionTile, LookbookPost } from '../types';
 import brandLogoImg from '../assets/images/hasren_styles_logo_1786793149349.jpg';
+import modelHero1 from '../assets/images/hasren_model_hero_1.png';
+import modelHero2 from '../assets/images/hasren_model_hero_2.png';
 
 export const BRAND_LOGO = brandLogoImg;
 
-export const HERO_IMAGE = "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1800&auto=format&fit=crop"; 
-// High-res alternate palace / Indian royal couture options:
-// "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1800&auto=format&fit=crop"
-// "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1800&auto=format&fit=crop"
+export const HERO_IMAGE = modelHero1;
+export const HERO_IMAGE_2 = modelHero2;
+
+export interface HeroSlide {
+  id: string;
+  image: string;
+  tagline: string;
+  title: string;
+  subtitle: string;
+  lookLabel: string;
+  paletteName: string;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'look-1',
+    image: modelHero1,
+    tagline: 'THE ROYAL HERITAGE COUTURE EDIT',
+    title: 'DRESSED TO BE\nREMEMBERED',
+    subtitle: 'Hand-embellished imperial aubergine silhouette with artisanal sheer veil draping.',
+    lookLabel: 'Look 01 &bull; Royal Draped Veil',
+    paletteName: 'Imperial Wine & Zari'
+  },
+  {
+    id: 'look-2',
+    image: modelHero2,
+    tagline: 'HAUTE ATELIER CAPSULE 2026',
+    title: 'TIMELESS\nREGAL OPULENCE',
+    subtitle: 'Meticulously crafted micro-sequin linear kali ensemble paired with statement crystal adornment.',
+    lookLabel: 'Look 02 &bull; Crystal Cutwork Anarkali',
+    paletteName: 'Deep Plum & Resham'
+  }
+];
 
 export const EMBROIDERY_MACRO_IMAGE = "https://images.unsplash.com/photo-1596704017254-9b121068fb31?q=80&w=1200&auto=format&fit=crop";
 
-export const CAMPAIGN_PORTRAIT_IMAGE = "https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200&auto=format&fit=crop";
+export const CAMPAIGN_PORTRAIT_IMAGE = modelHero2;
 
 export const COLLECTION_TILES: CollectionTile[] = [
   {
     id: 'anarkalis',
-    title: 'Anarkalis',
+    title: 'Anarkalis & Gowns',
     category: 'Anarkalis',
-    image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1000&auto=format&fit=crop',
+    image: modelHero1,
     subtitle: 'SHOP THE EDIT',
     span: 'col-span-1 md:col-span-2 row-span-2'
   },
@@ -59,6 +90,38 @@ export const COLLECTION_TILES: CollectionTile[] = [
 ];
 
 export const PRODUCTS: Product[] = [
+  {
+    id: 'royal-aubergine-zari-ensemble',
+    name: 'Imperial Plum Zari & Sequin Kali Gown',
+    price: 42500,
+    originalPrice: 48000,
+    category: 'Anarkalis',
+    image: modelHero1,
+    hoverImage: modelHero2,
+    additionalImages: [
+      modelHero1,
+      modelHero2,
+      'https://images.unsplash.com/photo-1596704017254-9b121068fb31?q=80&w=1000&auto=format&fit=crop'
+    ],
+    description: 'The definitive HASREN royal flagship creation. Rendered in deep imperial aubergine raw silk and delicate net, richly hand-encrusted with linear micro-sequins, antique zardozi work, and paired with a cascading cathedral veil cape.',
+    details: [
+      'Handcrafted linear kali embroidery with imported glass beads & sequins',
+      'Accompanied by sheer imperial veil cape with scalloped borders',
+      'Padded couture bodice with sweetheart neckline and invisible back closure',
+      'Complimentary bespoke made-to-measure tailoring & styling consultation'
+    ],
+    fabric: 'Pure Silk Georgette, Fine Tulle & Butter Crepe Lining',
+    embroidery: 'Handcut Zardozi, Cutdana & Micro-Sequin Geometry',
+    deliveryTime: 'Ships within 5-7 business days. Custom sizing expedited in 48h.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Custom Fit'],
+    colors: [
+      { name: 'Imperial Plum', hex: '#3B1A2F' },
+      { name: 'Deep Wine', hex: '#4A1525' },
+      { name: 'Midnight Onyx', hex: '#1C1B1F' }
+    ],
+    isNew: true,
+    featuredInEdit: true
+  },
   {
     id: 'ivory-organza-drape',
     name: 'Ivory Organza Drape',

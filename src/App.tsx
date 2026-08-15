@@ -416,6 +416,10 @@ export function App() {
             <HeroSection
               onShopClick={handleScrollToCollections}
               onCustomizationClick={() => setIsCustomizationOpen(true)}
+              onQuickViewProduct={(productId) => {
+                const p = PRODUCTS.find((prod) => prod.id === productId);
+                if (p) setQuickViewProduct(p);
+              }}
             />
 
             {/* 3. Brand Story Section & Macro Craftsmanship Loupe */}
